@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>САМЫЙ КРУТОЙ САЙТ В МИРЕ</title>
+    <style>
+        /* Общие стили */
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #1a1a2e, #16213e, #0f3460);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            cursor: none; /* Прячем стандартный курсор */
+        }
+
+        /* КРУТОЙ КУРСОР КРУЖОЧЕК */
+        #cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00fff2;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            box-shadow: 0 0 15px #00fff2;
+        }
+
+        /* Шапка */
+        header {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid #e94560;
+        }
+
+        h1 { margin: 0; font-size: 3em; text-shadow: 2px 2px #e94560; }
+        p.age { font-style: italic; color: #00fff2; }
+
+        /* Навигация (Кнопки) */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: #16213e;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #0f3460;
+            color: white;
+            border: 2px solid #e94560;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e94560;
+            transform: scale(1.1);
+        }
+
+        /* ГЛАВНОЕ ОКНО (VIEWPORT) */
+        #main-window {
+            width: 90%;
+            max-width: 1000px;
+            height: 500px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 4px solid #00fff2;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(0, 255, 242, 0.2);
+            overflow-y: auto;
+        }
+
+        .tab-content { display: none; }
+        .active { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* КАРТИНКА БЕЗ ФАЙЛА (CSS ART) */
+        .cool-shape {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            margin: 0 auto 20px;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Формы и Поля */
+        input, textarea {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            background: #1a1a2e;
+            border: 1px solid #00fff2;
+            color: white;
+        }
+
+        #code-result {
+            background: #000;
+            padding: 10px;
+            border: 1px solid lime;
+            color: lime;
+            min-height: 50px;
+        }
+
+        /* 3D СТУДИЯ (Упрощенно) */
+        .cube-container {
+            perspective: 400px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .cube {
+            width: 50px;
+            height: 50px;
+            background: #e94560;
+            transform: rotateX(20deg) rotateY(20deg);
+            border: 2px solid white;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <header>
+        <h1>ULTRA-MEGA-SUPER-WEB</h1>
+        <p class="age">Для пользователей от 5 до 122 лет. Работает идеально!</p>
+        <div class="cool-shape"></div> <!-- Картинка без файла -->
+    </header>
+
+    <nav>
+        <button onclick="showTab('home')">Приветствие</button>
+        <button onclick="showTab('auth')">Вход/Регистрация</button>
+        <button onclick="showTab('html-dev')">HTML Кодинг</button>
+        <button onclick="showTab('youtube')">YouTube Канал</button>
+        <button onclick="showTab('studio')">3D Studio (Игры)</button>
+    </nav>
+
+    <div id="main-window">
+        <!-- Главная -->
+        <div id="home" class="tab-content active">
+            <h2>Добро пожаловать на САМЫЙ КРУТОЙ САЙТ!</h2>
+            <p>Это место, где возможно всё. Переключайся по вкладкам сверху, чтобы активировать разные режимы!</p>
+            <p>Тут всё удобно, быстро и просто супер.</p>
+        </div>
+
+        <!-- Регистрация -->
+        <div id="auth" class="tab-content">
+            <h2>Создать аккаунт</h2>
+            <input type="text" placeholder="Придумай крутой ник"><br>
+            <input type="password" placeholder="Сверхсекретный пароль"><br>
+            <button onclick="alert('Вы успешно зарегистрированы на крутейшем сайте!')">Зарегистрироваться</button>
+        </div>
+
+        <!-- HTML Кодер -->
+        <div id="html-dev" class="tab-content">
+            <h2>Создать мини-сайт</h2>
+            <textarea id="html-input" rows="5" placeholder="Напиши тут <h1>Hello World</h1>"></textarea><br>
+            <button onclick="runCode()">АКТИВИРОВАТЬ КОД</button>
+            <div id="code-result">Тут появится твой результат...</div>
+        </div>
+
+        <!-- YouTube -->
+        <div id="youtube" class="tab-content">
+            <h2>Настрой свой YouTube</h2>
+            <input type="text" id="yt-name" placeholder="Название твоего канала"><br>
+            <p>Ваш официальный канал будет подключен к системе SUPER-WEB.</p>
+            <button onclick="alert('Канал ' + document.getElementById('yt-name').value + ' синхронизирован!')">Сохранить</button>
+        </div>
+
+        <!-- 3D Studio -->
+        <div id="studio" class="tab-content">
+            <h2>3D STUDIO: Создание Игр</h2>
+            <p>Добавляй кубики и пиши скрипты ниже:</p>
+            <div class="cube-container">
+                <div class="cube" id="game-obj"></div>
+            </div>
+            <button onclick="addCube()">Добавить куб</button>
+            <button onclick="rotateObj()">Вращать объект (Скрипт)</button>
+        </div>
+    </div>
+
+    <script>
+        // Движение курсора
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Переключение вкладок (Главная фишка)
+        function showTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Раннер HTML кода
+        function runCode() {
+            const code = document.getElementById('html-input').value;
+            document.getElementById('code-result').innerHTML = code;
+        }
+
+        // Мини-логика для 3D студии
+        let rotation = 20;
+        function rotateObj() {
+            rotation += 45;
+            document.getElementById('game-obj').style.transform = `rotateX(${rotation}deg) rotateY(${rotation}deg)`;
+        }
+        
+        function addCube() {
+            alert('Новый куб добавлен в сцену! Пишем скрипт активации...');
+        }
+    </script>
+
+</body>
+</html>
